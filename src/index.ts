@@ -91,6 +91,8 @@ const app = new Elysia()
     uptimeSec: Math.round(process.uptime()),
   }))
   .all("/", ({ request }) => handleMcpRequest(request))
+  .all("/mcp", ({ request }) => handleMcpRequest(request))
+  .all("/mcp/:secret", ({ request, params }) => handleMcpRequest(request, params.secret))
   .all("/:secret", ({ request, params }) => handleMcpRequest(request, params.secret))
   .listen({
     hostname: config.host,
